@@ -16,12 +16,12 @@ def _ensure_qgis(qgis_app):
 
 from qgis.core import (  # noqa: E402
     Qgis,
-    QgsSingleSymbolRenderer, QgsCategorizedSymbolRenderer,
+    QgsSingleSymbolRenderer, QgsCategorizedSymbolRenderer, QgsGraduatedSymbolRenderer,
     QgsSimpleMarkerSymbolLayer, QgsSimpleLineSymbolLayer,
     QgsSimpleFillSymbolLayer, QgsLinePatternFillSymbolLayer,
     QgsVectorLayerSimpleLabeling,
 )
-from style_utils import renderer_to_layer_style, DEFAULT_COLOR, _MM_TO_PX, _PT_TO_PX  # noqa: E402
+from style_utils import renderer_to_layer_style, scale_to_zoom, DEFAULT_COLOR, _MM_TO_PX, _PT_TO_PX  # noqa: E402
 
 
 # ---------------------------------------------------------------------------
@@ -316,8 +316,97 @@ class TestCategorized:
         assert result["categorizedSettings"]["X"]["fillOpacity"] == 0.6
 
 
+    def test_category_carries_shape_dash_and_hatch(self):
+        star = _sym("#e11d48", symbol_layers=[_marker_sl(size=3.0, shape_name="star")])
+        dashed = _sym(symbol_layers=[_line_sl(pen_name="dashline")])
+        hatched = _sym(symbol_layers=[_fill_sl(brush_name="bdiagpattern")])
+        result = renderer_to_layer_style(_layer(_categorized_renderer("k", [("s", star), ("d", dashed), ("h", hatched)])))
+        cats = result["categorizedSettings"]
+        assert cats["s"]["pointIcon"] == "star"
+        assert cats["d"]["lineDash"] == "dashed"
+        assert cats["h"]["hatchStyle"] == "b_diagonal"
+
+    def test_category_leaves_layer_only_settings_out(self):
+        sym = _sym(symbol_layers=[_marker_sl()])
+        entry = renderer_to_layer_style(_layer(_categorized_renderer("k", [("a", sym)])))["categorizedSettings"]["a"]
+        assert "outlineColor" not in entry and "outlineWidth" not in entry
+
+
 # ---------------------------------------------------------------------------
-# Unsupported renderer (graduated, rule-based, etc.)
+# Graduated renderer
+# ---------------------------------------------------------------------------
+
+def _graduated_renderer(attribute, ranges, source_color="#eeeeee"):
+    """ranges = list of (lower, upper, label, symbol)"""
+    r = MagicMock(spec=QgsGraduatedSymbolRenderer)
+    r.classAttribute.return_value = attribute
+    out = []
+    for lower, upper, label, sym in ranges:
+        rng = MagicMock()
+        rng.lowerValue.return_value = lower
+        rng.upperValue.return_value = upper
+        rng.label.return_value = label
+        rng.symbol.return_value = sym
+        out.append(rng)
+    r.ranges.return_value = out
+    r.sourceSymbol.return_value = _sym(source_color)
+    return r
+
+
+class TestGraduated:
+    def test_type_property_and_classes(self):
+        renderer = _graduated_renderer("population", [
+            (0.0, 1000.0, "Small", _sym("#fca5a5", opacity=0.7, symbol_layers=[_fill_sl()])),
+            (1000.0, 100000.0, "", _sym("#b91c1c", symbol_layers=[_fill_sl(brush_name="crosspattern")])),
+        ])
+        result = renderer_to_layer_style(_layer(renderer))
+        assert result["type"] == "graduated"
+        assert result["propertyId"] == "population"
+        assert result["simpleColor"] == "#eeeeee"
+        first, second = result["graduatedClasses"]
+        assert (first["lower"], first["upper"], first["label"], first["color"]) == (0.0, 1000.0, "Small", "#fca5a5")
+        assert first["fillOpacity"] == 0.7
+        assert "label" not in second
+        assert second["hatchStyle"] == "cross"
+
+
+# ---------------------------------------------------------------------------
+# Scale ranges → zoom ranges
+# ---------------------------------------------------------------------------
+
+class TestZoomRanges:
+    def test_scale_to_zoom_matches_qgis_vector_tile_maths(self):
+        # QgsVectorTileUtils::scaleToZoom = log2(559082264.0287178 / scale) - 1
+        assert scale_to_zoom(559082264.0287178 / 2 ** 13) == 12
+        assert scale_to_zoom(50000) == 12
+        assert scale_to_zoom(5000) == 16
+
+    def test_layer_scale_range(self):
+        lyr = _layer(_single_renderer(_sym()))
+        lyr.hasScaleBasedVisibility.return_value = True
+        lyr.minimumScale.return_value = 50000.0  # most zoomed out
+        lyr.maximumScale.return_value = 5000.0   # most zoomed in
+        result = renderer_to_layer_style(lyr)
+        assert (result["minZoom"], result["maxZoom"]) == (12, 16)
+
+    def test_open_ended_scale_range(self):
+        lyr = _layer(_single_renderer(_sym()))
+        lyr.hasScaleBasedVisibility.return_value = True
+        lyr.minimumScale.return_value = 0.0
+        lyr.maximumScale.return_value = 5000.0
+        result = renderer_to_layer_style(lyr)
+        assert "minZoom" not in result and result["maxZoom"] == 16
+
+    def test_no_zoom_range_without_scale_based_visibility(self):
+        lyr = _layer(_single_renderer(_sym()))
+        lyr.hasScaleBasedVisibility.return_value = False
+        lyr.minimumScale.return_value = 50000.0
+        result = renderer_to_layer_style(lyr)
+        assert "minZoom" not in result and "maxZoom" not in result
+
+
+# ---------------------------------------------------------------------------
+# Unsupported renderer (rule-based, etc.)
 # ---------------------------------------------------------------------------
 
 class TestUnsupportedRenderer:
@@ -393,6 +482,31 @@ class TestLabels:
     def test_no_labeling_no_label_settings(self):
         lyr = _layer(_single_renderer(_sym()), labeling=None)
         assert "labelSettings" not in renderer_to_layer_style(lyr)
+
+    def test_label_placement_per_geometry(self):
+        cases = [
+            (Qgis.GeometryType.Line, "Curved", "curved"),
+            (Qgis.GeometryType.Line, "Line", "parallel"),
+            (Qgis.GeometryType.Point, "OverPoint", "over"),
+            (Qgis.GeometryType.Point, "OrderedPositionsAroundPoint", "around"),
+            (Qgis.GeometryType.Polygon, "Horizontal", "horizontal"),
+            (Qgis.GeometryType.Polygon, "Free", "around"),
+        ]
+        for gtype, qgis_name, expected in cases:
+            labeling = self._labeling("name")
+            labeling.settings.return_value.placement.name = qgis_name
+            lyr = _layer(_single_renderer(_sym()), labeling)
+            lyr.geometryType.return_value = gtype
+            assert renderer_to_layer_style(lyr)["labelSettings"]["placement"] == expected, qgis_name
+
+    def test_label_scale_range(self):
+        labeling = self._labeling("name")
+        settings = labeling.settings.return_value
+        settings.scaleVisibility = True
+        settings.minimumScale = 50000.0
+        settings.maximumScale = 0.0
+        ls = renderer_to_layer_style(_layer(_single_renderer(_sym()), labeling))["labelSettings"]
+        assert ls["minZoom"] == 12 and "maxZoom" not in ls
 
     def test_labeling_raises_no_label_settings(self):
         lyr = MagicMock()

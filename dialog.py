@@ -541,9 +541,9 @@ class WaystonesDialog(QDialog):
         _info_title.setStyleSheet("font-size: 11px; font-weight: 700; color: #0c4a6e; background: transparent;")
         info_l.addWidget(_info_title)
         for _txt in (
-            "✓  Carried over — single / categorized color, fill, line style, point icon, labels",
-            "✗  Not carried over — rule-based, graduated, SVG markers, data-driven expressions",
-            "⚠  Hatch patterns — WMS renders them; Vector Tiles show solid fill instead",
+            "✓  Carried over — single / categorized / graduated color, fill, line style, point shape, hatching, labels",
+            "✓  Scale ranges — the layer's and the labels' (Show only between scales), as zoom ranges",
+            "✗  Not carried over — rule-based, SVG markers, data-driven expressions, label fonts in Vector Tiles",
         ):
             _lbl = QLabel(_txt)
             _lbl.setWordWrap(True)
@@ -1037,8 +1037,12 @@ class WaystonesDialog(QDialog):
             prop = style.get("propertyId", "")
             n = len(style.get("categorizedValues") or style.get("categorizedSettings") or [])
             self._lyr_style_summary.setText(f"Categorized by: {prop}  ·  {n} value(s)")
+        elif kind == "graduated":
+            prop = style.get("propertyId", "")
+            n = len(style.get("graduatedClasses") or [])
+            self._lyr_style_summary.setText(f"Graduated by: {prop}  ·  {n} class(es)")
         elif style.get("hatchStyle") and style["hatchStyle"] != "solid":
-            self._lyr_style_summary.setText(f"Hatch: {style['hatchStyle']}  ·  WMS only")
+            self._lyr_style_summary.setText(f"Hatch: {style['hatchStyle']}")
         elif style.get("labelSettings", {}).get("enabled"):
             field = style["labelSettings"].get("propertyId", "")
             self._lyr_style_summary.setText(f"Labels: {field}")

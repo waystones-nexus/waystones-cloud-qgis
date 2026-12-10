@@ -8,7 +8,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     container:
-      image: qgis/qgis:latest
+      image: qgis/qgis:4.0
       options: --user root
 
     steps:
