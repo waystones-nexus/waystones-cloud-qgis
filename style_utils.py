@@ -5,7 +5,7 @@ from qgis.core import (
     QgsSingleSymbolRenderer, QgsCategorizedSymbolRenderer, QgsGraduatedSymbolRenderer,
     QgsSimpleMarkerSymbolLayer, QgsSimpleLineSymbolLayer,
     QgsSimpleFillSymbolLayer, QgsLinePatternFillSymbolLayer,
-    QgsVectorLayerSimpleLabeling,
+    QgsVectorLayerSimpleLabeling, QgsMessageLog,
 )
 
 DEFAULT_COLOR = "#4A90D9"
@@ -19,6 +19,11 @@ _Z0_SCALE = 559082264.0287178
 
 # Settings that belong to the layer, not to one class of a categorized or graduated style.
 _LAYER_ONLY = ("outlineColor", "outlineWidth", "showOutline")
+
+
+def _log_ignored(what: str, exc: Exception) -> None:
+    # Same as log_utils.log_ignored; kept here so the tests can import this module on its own.
+    QgsMessageLog.logMessage(f"{what}: {exc}", "Waystones Cloud", Qgis.MessageLevel.Info)
 
 
 def _to_px(value: float, unit) -> float:
@@ -205,17 +210,17 @@ def renderer_to_layer_style(layer) -> dict:
         else:
             try:
                 style["simpleColor"] = renderer.symbol().color().name()
-            except Exception:
-                pass
+            except Exception as exc:
+                _log_ignored("Reading the symbol colour", exc)
 
-    except Exception:
-        pass
+    except Exception as exc:
+        _log_ignored("Reading the layer's renderer", exc)
 
     # Layer scale range → zoom range
     try:
         style.update(_zoom_range(layer.hasScaleBasedVisibility(), layer.minimumScale(), layer.maximumScale()))
-    except Exception:
-        pass
+    except Exception as exc:
+        _log_ignored("Reading the layer's scale range", exc)
 
     # Labels
     try:
@@ -239,8 +244,8 @@ def renderer_to_layer_style(layer) -> dict:
                     label_settings["placement"] = placement
                 label_settings.update(_zoom_range(settings.scaleVisibility, settings.minimumScale, settings.maximumScale))
                 style["labelSettings"] = label_settings
-    except Exception:
-        pass
+    except Exception as exc:
+        _log_ignored("Reading the labels", exc)
 
     return style
 

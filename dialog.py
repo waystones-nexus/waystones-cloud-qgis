@@ -24,6 +24,7 @@ from .styles import QSS as _QSS, MSGBOX_QSS as _MSGBOX_QSS
 from .widgets import make_combo, make_domain_combo
 from .projects_panel import ProjectsPanel
 from .dialog_utils import table_name as _table_name, gpkg_table_name as _gpkg_table_name, field_base_type as _field_base_type, is_valid_url as _is_valid_url
+from .log_utils import log_ignored
 from .style_utils import DEFAULT_COLOR, renderer_to_layer_style as _renderer_to_layer_style, geometry_type_str as _geometry_type_str
 
 SETTINGS_KEY_API_KEY = "waystones_cloud/api_key"  # pragma: allowlist secret
@@ -1056,8 +1057,8 @@ class WaystonesDialog(QDialog):
                 sym = renderer.symbol()
                 if sym:
                     return sym.color().name()
-        except Exception:
-            pass
+        except Exception as exc:
+            log_ignored("Reading the layer colour", exc)
         return DEFAULT_COLOR
 
     def _table_name(self, name: str) -> str:
@@ -1345,8 +1346,8 @@ class WaystonesDialog(QDialog):
             try:
                 os.remove(gpkg_path)
                 os.rmdir(tmp_dir)
-            except Exception:
-                pass
+            except Exception as exc:
+                log_ignored("Removing the temporary GeoPackage", exc)
 
     def _run_replace(self, api_key: str, layers: list, project_id: str, data_model: dict):
         try:

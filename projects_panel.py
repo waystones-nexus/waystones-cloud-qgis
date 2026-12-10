@@ -16,6 +16,7 @@ from qgis.gui import QgsColorButton
 from .api import WaystonesAPI, WaystonesAPIError
 from .options import THEMES, LICENSES, ACCESS_RIGHTS, PERIODICITIES
 from .styles import MSGBOX_QSS
+from .log_utils import log_ignored
 from .widgets import make_combo, make_domain_combo, card_frame, endpoint_frame, endpoint_row
 
 
@@ -1038,12 +1039,12 @@ class ProjectsPanel(QWidget):
                 api.delete_deployment(deployment_id)
                 try:
                     api.delete_tiles(project_id)
-                except Exception:
-                    pass
+                except Exception as exc:
+                    log_ignored("Removing the vector tiles", exc)
                 try:
                     api.delete_stac(project_id)
-                except Exception:
-                    pass
+                except Exception as exc:
+                    log_ignored("Removing the STAC catalog", exc)
                 self._log("All services removed.")
                 if self._selected_project:
                     self._project_fetched.emit(api.get_project(self._selected_project["id"]))
@@ -1106,8 +1107,8 @@ class ProjectsPanel(QWidget):
                 try:
                     project = WaystonesAPI(api_key).get_project(project_id)
                     self._project_fetched.emit(project)
-                except Exception:
-                    pass
+                except Exception as exc:
+                    log_ignored("Refreshing the project", exc)
                 break
             if status and status not in ("running",):
                 err = ts.get("errorMessage") or status
@@ -1133,8 +1134,8 @@ class ProjectsPanel(QWidget):
                 try:
                     project = WaystonesAPI(api_key).get_project(project_id)
                     self._project_fetched.emit(project)
-                except Exception:
-                    pass
+                except Exception as exc:
+                    log_ignored("Refreshing the project", exc)
                 break
             if status in ("failed", "deleted"):
                 err = data.get("error_message") or status
@@ -1159,8 +1160,8 @@ class ProjectsPanel(QWidget):
                 try:
                     project = WaystonesAPI(api_key).get_project(project_id)
                     self._project_fetched.emit(project)
-                except Exception:
-                    pass
+                except Exception as exc:
+                    log_ignored("Refreshing the project", exc)
                 break
             if not ts.get("active") and log_offset > 0:
                 # worker finished but not marked completed — treat as done if we got logs
