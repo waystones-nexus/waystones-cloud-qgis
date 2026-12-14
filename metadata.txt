@@ -2,7 +2,7 @@
 name=Waystones Cloud
 qgisMinimumVersion=4.0
 description=Host and share vector layers as OGC API Features, vector tiles, and STAC — published directly from QGIS to Waystones Cloud.
-version=1.5.1
+version=1.5.2
 author=Waystones
 email=support@waystones.cloud
 about=Waystones Cloud turns any QGIS vector layer into live, shareable web services in seconds.
@@ -22,7 +22,8 @@ homepage=https://github.com/waystones-nexus/waystones-cloud-qgis
 category=Web
 icon=resources/icon.png
 license=GPL-2.0-or-later
-changelog=1.5.1 - Errors the plugin carries on after are written to the QGIS message log instead of being ignored
+changelog=1.5.2 - Update plugin UI and icon to Waystones' Persian indigo brand palette
+    1.5.1 - Errors the plugin carries on after are written to the QGIS message log instead of being ignored
     1.5.0 - Styles: graduated renderers, per-category point shapes, dashes and hatching, and layer and label scale ranges are carried to the WMS and the vector tiles; label placement follows QGIS; updated style fidelity notes
     1.4.0 - Add additional CRS selector to Services tab — specify extra EPSG codes the published services advertise
     1.3.7 - Improve plugin description, about copy, and expand tag list

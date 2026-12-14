@@ -65,7 +65,7 @@ PERIODICITIES = [
 
 COMBO_VIEW_SS = (
     "QAbstractItemView { background: white; border: 1px solid #e2e8f0; outline: none;"
-    " selection-background-color: #6366f1; selection-color: white; }"
-    " QAbstractItemView::item:hover { background: #e0e7ff; color: #4338ca; }"
-    " QAbstractItemView::item:selected { background: #6366f1; color: white; }"
+    " selection-background-color: #3b178c; selection-color: white; }"
+    " QAbstractItemView::item:hover { background: #e6e5ff; color: #3b178c; }"
+    " QAbstractItemView::item:selected { background: #3b178c; color: white; }"
 )

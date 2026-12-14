@@ -213,7 +213,7 @@ class ProjectsPanel(QWidget):
             public_url = dep.get("public_url") or f"https://{slug}.{domain}"
             dep_id = dep["id"]
 
-            status_color = "#6366f1" if status == "ready" else "#f59e0b" if "deploy" in status else "#dc2626"
+            status_color = "#4c33a2" if status == "ready" else "#f59e0b" if "deploy" in status else "#dc2626"
 
             has_tiles = "tiles" in services or (project.get("tile_size_bytes") or 0) > 0
             has_stac = "stac" in services or (project.get("stac_catalog_size_bytes") or 0) > 0
@@ -725,7 +725,7 @@ class ProjectsPanel(QWidget):
                 try:
                     result = WaystonesAPI(api_key).check_slug(slug, domain)
                     if result.get("available"):
-                        text, color = f"✓ Available on {domain}", "#6366f1"
+                        text, color = f"✓ Available on {domain}", "#4c33a2"
                     else:
                         text, color = f"✗ {result.get('error', 'Not available.')}", "#dc2626"
                 except Exception as e:
@@ -818,7 +818,7 @@ class ProjectsPanel(QWidget):
         tiles_fl.addRow("Exclude fields:", excl_attrs_edit)
 
         tiles_note = QLabel()
-        tiles_note.setStyleSheet("font-size: 10px; color: #6366f1; background: transparent;")
+        tiles_note.setStyleSheet("font-size: 10px; color: #4c33a2; background: transparent;")
 
         def _update_zoom_controls():
             manual = not chk_auto_zoom.isChecked()
@@ -884,7 +884,7 @@ class ProjectsPanel(QWidget):
         _toggle_stac_col(stac_strategy_combo.currentIndex())
 
         stac_note = QLabel()
-        stac_note.setStyleSheet("font-size: 10px; color: #6366f1; background: transparent;")
+        stac_note.setStyleSheet("font-size: 10px; color: #4c33a2; background: transparent;")
 
         def _update_stac_note():
             if not chk_stac.isChecked():
@@ -999,7 +999,7 @@ class ProjectsPanel(QWidget):
                     done_msg = "✓ " + " + ".join(label_parts)
                     QTimer.singleShot(0, lambda: (
                         status_lbl.setText(done_msg),
-                        status_lbl.setStyleSheet("color: #6366f1; font-size: 11px; font-weight: 600;"),
+                        status_lbl.setStyleSheet("color: #4c33a2; font-size: 11px; font-weight: 600;"),
                     ))
                 except Exception as e:
                     err = str(e)
@@ -1197,7 +1197,7 @@ class ProjectsPanel(QWidget):
         title.setStyleSheet("font-size: 14px; font-weight: 700; color: #1e293b;")
 
         status_lbl = QLabel()
-        status_lbl.setStyleSheet("font-size: 11px; color: #6366f1;")
+        status_lbl.setStyleSheet("font-size: 11px; color: #4c33a2;")
 
         save_btn = QPushButton("Save Changes")
         save_btn.setObjectName("deployBtn")
@@ -1212,7 +1212,7 @@ class ProjectsPanel(QWidget):
         # ── Dataset metadata ───────────────────────────────────────────
         ds_hdr = QLabel("Dataset")
         ds_hdr.setStyleSheet(
-            "font-size: 11px; font-weight: 700; color: #6366f1; text-transform: uppercase;"
+            "font-size: 11px; font-weight: 700; color: #4c33a2; text-transform: uppercase;"
             " letter-spacing: 1px; padding: 4px 0 2px 0; background: transparent;"
         )
         layout.addWidget(ds_hdr)
@@ -1266,7 +1266,7 @@ class ProjectsPanel(QWidget):
 
             lyr_hdr = QLabel("Layers")
             lyr_hdr.setStyleSheet(
-                "font-size: 11px; font-weight: 700; color: #6366f1; text-transform: uppercase;"
+                "font-size: 11px; font-weight: 700; color: #4c33a2; text-transform: uppercase;"
                 " letter-spacing: 1px; padding: 4px 0 2px 0; background: transparent;"
             )
             layout.addWidget(lyr_hdr)
@@ -1291,7 +1291,7 @@ class ProjectsPanel(QWidget):
                 name_lbl.setStyleSheet("font-weight: 700; color: #1e293b; font-size: 12px; background: transparent;")
                 geom_badge = QLabel(geom_type)
                 geom_badge.setStyleSheet(
-                    "font-size: 10px; color: #6366f1; background: #ede9fe;"
+                    "font-size: 10px; color: #3b178c; background: #e6e5ff;"
                     " border-radius: 4px; padding: 1px 6px;"
                 )
                 name_row.addWidget(name_lbl)
@@ -1401,7 +1401,7 @@ class ProjectsPanel(QWidget):
                     project["data_model"] = updated_dm
                     QTimer.singleShot(0, lambda: (
                         status_lbl.setText("✓ Metadata saved."),
-                        status_lbl.setStyleSheet("color: #6366f1; font-size: 11px; font-weight: 600;"),
+                        status_lbl.setStyleSheet("color: #4c33a2; font-size: 11px; font-weight: 600;"),
                     ))
                 except WaystonesAPIError as e:
                     err = str(e)

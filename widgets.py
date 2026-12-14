@@ -19,11 +19,11 @@ class _IndigoItemDelegate(QStyledItemDelegate):
         selected = bool(option.state & QStyle.StateFlag.State_Selected)
         hover = bool(option.state & QStyle.StateFlag.State_MouseOver)
         if selected:
-            painter.fillRect(option.rect, QColor("#6366f1"))
+            painter.fillRect(option.rect, QColor("#3b178c"))
             painter.setPen(QColor("white"))
         elif hover:
-            painter.fillRect(option.rect, QColor("#e0e7ff"))
-            painter.setPen(QColor("#4338ca"))
+            painter.fillRect(option.rect, QColor("#e6e5ff"))
+            painter.setPen(QColor("#3b178c"))
         else:
             painter.fillRect(option.rect, QColor("white"))
             painter.setPen(QColor("#1e293b"))
@@ -100,11 +100,11 @@ def endpoint_row(layout, label_text: str, url: str, open_ext: bool = True):
         " min-width: 80px; background: transparent;"
     )
     if open_ext:
-        url_text = QLabel(f'<a href="{url}" style="color:#6366f1; font-size:10px;">{url}</a>')
+        url_text = QLabel(f'<a href="{url}" style="color:#4c33a2; font-size:10px;">{url}</a>')
         url_text.setOpenExternalLinks(True)
     else:
         url_text = QLabel(url)
-        url_text.setStyleSheet("font-size: 10px; color: #6366f1; background: transparent;")
+        url_text.setStyleSheet("font-size: 10px; color: #4c33a2; background: transparent;")
     url_text.setTextInteractionFlags(
         Qt.TextInteractionFlag.TextSelectableByMouse | Qt.TextInteractionFlag.LinksAccessibleByMouse
     )

@@ -25,8 +25,8 @@ QPushButton#navBtn:hover {
     color: #374151;
 }
 QPushButton#navBtn:checked {
-    background: #e0e7ff;
-    color: #4338ca;
+    background: #e6e5ff;
+    color: #3b178c;
 }
 
 /* ── Content pages ──────────────────────────────────────────────── */
@@ -43,11 +43,11 @@ QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox {
     color: #1e293b;
     font-size: 12px;
     min-height: 22px;
-    selection-background-color: #6366f1;
+    selection-background-color: #3b178c;
 }
 QLineEdit:focus, QComboBox:focus,
 QSpinBox:focus, QDoubleSpinBox:focus {
-    border-color: #6366f1;
+    border-color: #4c33a2;
 }
 QTextEdit {
     background: white;
@@ -56,10 +56,10 @@ QTextEdit {
     padding: 5px 8px;
     color: #1e293b;
     font-size: 12px;
-    selection-background-color: #6366f1;
+    selection-background-color: #3b178c;
 }
 QTextEdit:focus {
-    border-color: #6366f1;
+    border-color: #4c33a2;
 }
 
 /* ── Spinbox arrows ─────────────────────────────────────────────── */
@@ -79,7 +79,7 @@ QComboBox QAbstractItemView {
     background: white;
     border: 1px solid #e2e8f0;
     border-radius: 6px;
-    selection-background-color: #6366f1;
+    selection-background-color: #3b178c;
     selection-color: white;
     outline: none;
 }
@@ -105,8 +105,8 @@ QCheckBox::indicator {
     background: white;
 }
 QCheckBox::indicator:checked {
-    background: #6366f1;
-    border-color: #6366f1;
+    background: #3b178c;
+    border-color: #3b178c;
 }
 
 /* ── Layer list (Source tab) ────────────────────────────────────── */
@@ -119,8 +119,8 @@ QListWidget#layerList {
     outline: none;
 }
 QListWidget#layerList::item:selected {
-    background: #e0e7ff;
-    color: #3730a3;
+    background: #e6e5ff;
+    color: #3b178c;
 }
 QListWidget#layerList::indicator:unchecked {
     border: 1px solid #cbd5e1;
@@ -130,9 +130,9 @@ QListWidget#layerList::indicator:unchecked {
     height: 13px;
 }
 QListWidget#layerList::indicator:checked {
-    border: 1px solid #6366f1;
+    border: 1px solid #3b178c;
     border-radius: 3px;
-    background: #6366f1;
+    background: #3b178c;
     width: 13px;
     height: 13px;
 }
@@ -147,8 +147,8 @@ QListWidget#configList {
     outline: none;
 }
 QListWidget#configList::item:selected {
-    background: #e0e7ff;
-    color: #3730a3;
+    background: #e6e5ff;
+    color: #3b178c;
 }
 
 /* ── Additional CRS list (Services tab) ────────────────────────── */
@@ -161,8 +161,8 @@ QListWidget#crsList {
     outline: none;
 }
 QListWidget#crsList::item:selected {
-    background: #e0e7ff;
-    color: #3730a3;
+    background: #e6e5ff;
+    color: #3b178c;
 }
 
 /* ── Buttons ────────────────────────────────────────────────────── */
@@ -183,16 +183,16 @@ QPushButton:pressed {
     background: #cbd5e1;
 }
 QPushButton#deployBtn {
-    background: #6366f1;
+    background: #3b178c;
     border: none;
     color: white;
     padding: 7px 20px;
 }
 QPushButton#deployBtn:hover {
-    background: #4f46e5;
+    background: #32127a;
 }
 QPushButton#deployBtn:disabled {
-    background: #a5b4fc;
+    background: #b3aef5;
 }
 QPushButton#smallBtn {
     padding: 4px 10px;
@@ -221,14 +221,14 @@ QProgressBar {
     text-align: center;
 }
 QProgressBar::chunk {
-    background: #6366f1;
+    background: #3b178c;
     border-radius: 3px;
 }
 
 /* ── Log area ───────────────────────────────────────────────────── */
 QTextEdit#logArea {
     background: #020617;
-    color: #a78bfa;
+    color: #b3aef5;
     border: none;
     border-radius: 8px;
     font-size: 12px;
@@ -249,8 +249,8 @@ QListWidget#projectsList::item {
     border-bottom: 1px solid #f1f5f9;
 }
 QListWidget#projectsList::item:selected {
-    background: #e0e7ff;
-    color: #3730a3;
+    background: #e6e5ff;
+    color: #3b178c;
 }
 
 /* ── Bottom bar ─────────────────────────────────────────────────── */
@@ -316,7 +316,7 @@ QMessageBox QPushButton {
     min-width: 64px;
 }
 QMessageBox QPushButton:default {
-    background: #6366f1;
+    background: #3b178c;
     border: none;
     color: white;
 }
@@ -324,6 +324,6 @@ QMessageBox QPushButton:hover {
     background: #e2e8f0;
 }
 QMessageBox QPushButton:default:hover {
-    background: #4f46e5;
+    background: #32127a;
 }
 """

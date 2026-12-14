@@ -195,19 +195,19 @@ class WaystonesDialog(QDialog):
         # Steps guide
         steps_frame = QFrame()
         steps_frame.setStyleSheet(
-            "QFrame { background: #f0f0ff; border: 1px solid #c7d2fe; border-radius: 8px; }"
+            "QFrame { background: #f2f2ff; border: 1px solid #d1cefe; border-radius: 8px; }"
         )
         steps_layout = QVBoxLayout(steps_frame)
         steps_layout.setContentsMargins(14, 12, 14, 12)
         steps_layout.setSpacing(6)
 
         steps_title = QLabel("How to get your API key:")
-        steps_title.setStyleSheet("font-size: 11px; font-weight: 700; color: #4338ca; background: transparent;")
+        steps_title.setStyleSheet("font-size: 11px; font-weight: 700; color: #3b178c; background: transparent;")
         steps_layout.addWidget(steps_title)
 
-        step1 = QLabel('1.  Log in or create a free account at  <a href="https://waystones.cloud" style="color:#4338ca;">waystones.cloud</a>')
+        step1 = QLabel('1.  Log in or create a free account at  <a href="https://waystones.cloud" style="color:#3b178c;">waystones.cloud</a>')
         step1.setOpenExternalLinks(True)
-        step1.setStyleSheet("font-size: 11px; color: #4338ca; background: transparent;")
+        step1.setStyleSheet("font-size: 11px; color: #3b178c; background: transparent;")
         steps_layout.addWidget(step1)
 
         for step in (
@@ -215,7 +215,7 @@ class WaystonesDialog(QDialog):
             "3.  Click  Create API key  and copy it here",
         ):
             lbl = QLabel(step)
-            lbl.setStyleSheet("font-size: 11px; color: #4338ca; background: transparent;")
+            lbl.setStyleSheet("font-size: 11px; color: #3b178c; background: transparent;")
             steps_layout.addWidget(lbl)
 
         layout.addWidget(steps_frame)
@@ -279,7 +279,7 @@ class WaystonesDialog(QDialog):
 
         layout.addWidget(crew_frame)
 
-        note = QLabel('Lost your key? Visit <a href="https://waystones.cloud/api" style="color:#6366f1;">waystones.cloud/api</a>')
+        note = QLabel('Lost your key? Visit <a href="https://waystones.cloud/api" style="color:#4c33a2;">waystones.cloud/api</a>')
         note.setOpenExternalLinks(True)
         note.setStyleSheet("font-size: 11px; color: #6b7280;")
         layout.addWidget(note)
@@ -1186,7 +1186,7 @@ class WaystonesDialog(QDialog):
             n = len(projects) if isinstance(projects, list) else "?"
             self._save_settings()
             self._verify_status.setText(f"✓ Authenticated  —  {n} project(s) on this account")
-            self._verify_status.setStyleSheet("color: #6366f1; font-size: 11px; font-weight: 600;")
+            self._verify_status.setStyleSheet("color: #4c33a2; font-size: 11px; font-weight: 600;")
         except WaystonesAPIError as e:
             msg = str(e)
             text = "✗ Invalid key — check and try again" if "401" in msg else f"✗ {msg}"
@@ -1214,7 +1214,7 @@ class WaystonesDialog(QDialog):
             api = WaystonesAPI(api_key)
             result = api.check_slug(slug, domain)
             if result.get("available"):
-                self._slug_result.emit(f"✓ Available on {domain}", "#6366f1", True)
+                self._slug_result.emit(f"✓ Available on {domain}", "#4c33a2", True)
             else:
                 self._slug_result.emit(f"✗ {result.get('error', 'Not available.')}", "#dc2626", True)
         except Exception as e:
@@ -1499,7 +1499,7 @@ class WaystonesDialog(QDialog):
         elif "WARN" in upper:
             color = "#fbbf24"  # amber-400
         else:
-            color = "#a78bfa"  # violet-400
+            color = "#b3aef5"  # indigo-300
         self._log.append(f'<span style="color:{color}; font-family: monospace;">{text}</span>')
 
     def _update_progress(self, done: int, total: int):
@@ -1518,7 +1518,7 @@ class WaystonesDialog(QDialog):
         if public_url:
             msg.setText("Deployment is live!")
             msg.setInformativeText(
-                f'<a href="{public_url}" style="color:#6366f1;">{public_url}</a>'
+                f'<a href="{public_url}" style="color:#4c33a2;">{public_url}</a>'
             )
             msg.setTextFormat(Qt.TextFormat.RichText)
         else:
